@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sustainability Results</title>
+  <link rel="stylesheet" href="results.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Your Sustainability Rating</h1>
+
+    <div class="score-box">
+      <h2>Total Score: <span id="total">0</span> / 30</h2>
+      <h3>Category Breakdown</h3>
+      <ul>
+        <li>Economic: <span id="eco">0</span> / 10</li>
+        <li>Environmental: <span id="env">0</span> / 10</li>
+        <li>Social: <span id="soc">0</span> / 10</li>
+      </ul>
+      <p id="feedback"></p>
+    </div>
+
+    <div class="button-container">
+  <button onclick="location.href='questionare.html'">Take Again</button>
+  <button onclick="location.href='index.html'">Back to Home</button>
+</div>
+
+  <script>
+    const eco=Number(localStorage.getItem("ecoScore")||0);
+    const env=Number(localStorage.getItem("envScore")||0);
+    const soc=Number(localStorage.getItem("socScore")||0);
+    const total=Number(localStorage.getItem("totalScore")||0);
+
+    document.getElementById("eco").textContent=eco;
+    document.getElementById("env").textContent=env;
+    document.getElementById("soc").textContent=soc;
+    document.getElementById("total").textContent=total;
+
+    const fb=document.getElementById("feedback");
+    if(total>=25) fb.textContent="Excellent! Your community shows strong sustainability in all areas.";
+    else if(total>=15) fb.textContent="Good effort, but some areas can improve.";
+    else fb.textContent="Your community needs significant improvement in sustainability.";
+  </script>
+
+</body>
+</html>

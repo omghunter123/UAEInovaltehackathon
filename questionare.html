@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sustainability Questionnaire</title>
+  <link rel="stylesheet" href="questionare.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Sustainability Questionnaire</h1>
+    <p>Answer honestly to see your sustainability rating!</p>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <p>1. How often do you buy products from local shops or farmers instead of imported goods?</p>
+        <label><input type="radio" name="q1" value="4"> Very often</label><br>
+        <label><input type="radio" name="q1" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q1" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q1" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>2. How often do you try to avoid wasting money by reusing or repairing items?</p>
+        <label><input type="radio" name="q2" value="4"> Very often</label><br>
+        <label><input type="radio" name="q2" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q2" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q2" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>3. How often do you support community programs that help local businesses grow?</p>
+        <label><input type="radio" name="q3" value="4"> Very often</label><br>
+        <label><input type="radio" name="q3" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q3" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q3" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>4. How often do you recycle or reuse materials at home or school?</p>
+        <label><input type="radio" name="q4" value="4"> Very often</label><br>
+        <label><input type="radio" name="q4" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q4" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q4" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>5. How often do you choose eco-friendly transportation (walking, cycling, public transport)?</p>
+        <label><input type="radio" name="q5" value="4"> Very often</label><br>
+        <label><input type="radio" name="q5" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q5" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q5" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>6. How often do you consciously save water, electricity, or reduce waste in daily life?</p>
+        <label><input type="radio" name="q6" value="4"> Very often</label><br>
+        <label><input type="radio" name="q6" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q6" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q6" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>7. How often do you volunteer or participate in activities that benefit your community?</p>
+        <label><input type="radio" name="q7" value="4"> Very often</label><br>
+        <label><input type="radio" name="q7" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q7" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q7" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>8. How often do you help neighbors or friends when they need support?</p>
+        <label><input type="radio" name="q8" value="4"> Very often</label><br>
+        <label><input type="radio" name="q8" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q8" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q8" value="1"> Never</label>
+      </div>
+
+      <div class="question">
+        <p>9. How often do you encourage or educate others about responsible and sustainable behavior?</p>
+        <label><input type="radio" name="q9" value="4"> Very often</label><br>
+        <label><input type="radio" name="q9" value="3"> Sometimes</label><br>
+        <label><input type="radio" name="q9" value="2"> Rarely</label><br>
+        <label><input type="radio" name="q9" value="1"> Never</label>
+      </div>
+
+      <button type="button" onclick="calculateScore()">Submit</button>
+
+    </form>
+  </div>
+
+  <script>
+    function calculateScore() {
+      let economic=0, environmental=0, social=0;
+
+      for(let i=1;i<=3;i++){
+        const sel=document.querySelector('input[name="q'+i+'"]:checked');
+        if(sel) economic+=Number(sel.value);
+      }
+      for(let i=4;i<=6;i++){
+        const sel=document.querySelector('input[name="q'+i+'"]:checked');
+        if(sel) environmental+=Number(sel.value);
+      }
+      for(let i=7;i<=9;i++){
+        const sel=document.querySelector('input[name="q'+i+'"]:checked');
+        if(sel) social+=Number(sel.value);
+      }
+
+      const economicScore=Math.round(economic/12*10);
+      const environmentalScore=Math.round(environmental/12*10);
+      const socialScore=Math.round(social/12*10);
+      const total=economicScore+environmentalScore+socialScore;
+
+      localStorage.setItem("ecoScore",economicScore);
+      localStorage.setItem("envScore",environmentalScore);
+      localStorage.setItem("socScore",socialScore);
+      localStorage.setItem("totalScore",total);
+
+      window.location.href="results.html";
+    }
+  </script>
+
+</body>
+</html>

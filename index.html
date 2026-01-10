@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Mori</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+</head>
+<body>
+    <script>
+         const u = sessionStorage.getItem('u');
+    if (!u) location = 'login.html';
+    document.write('<h1>Hi, '+ (u||'') +'</h1>');
+    </script>
+    <br>
+    <h2> What would you like to do today?</h2>
+    <div class ="container">
+        <div class="box">
+            <a href ="questionare.html"><b><h3>Questionnare</h3></b></a>
+        </div>
+        <div class="box">
+            <a href ="results.html"><b><h3>Results</h3></b></a>
+        </div>
+    </div>
+    <div class="button">
+        <button onclick="
+        sessionStorage.removeItem('u');
+        sessionStorage.removeItem('p');
+        location='login.html';
+        ">Logout</button>
+    </div>    
+</body>
+</html>
+<script src="https://cdn.botpress.cloud/webchat/v3.5/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2026/01/10/09/20260110091317-1FTBOZZM.js" defer></script>

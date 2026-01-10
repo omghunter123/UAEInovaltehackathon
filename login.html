@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="login.css">
+<body>        
+<div class="wrapper">
+    <form action="index.html" method="post">
+        <h1>Login to Mori</h1>
+        <div class="input-box">
+            <span class="icon">
+                 <ion-icon name="person-outline"></ion-icon>
+            </span>
+            <input type="text" id="u" placeholder="Username" required>
+        </div>
+        <div class="input-box">
+            <span class="icon">
+                 <ion-icon name="lock-closed-outline"></ion-icon>
+            </span>
+            <input type="text" id="p" placeholder="Password" required>
+        </div>
+        <button class="btn" onclick="
+        sessionStorage.setItem('u', document.getElementById('u').value);
+        sessionStorage.setItem('p', document.getElementById('p').value);
+        location='index.html';
+        ">Enter</button>
+         <img src="https://logod.edgeone.app/logod.png" alt="Your Logo" class="logo" />
+
+    </form>
+</div>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
