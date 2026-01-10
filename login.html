@@ -15,13 +15,13 @@
             <span class="icon">
                  <ion-icon name="lock-closed-outline"></ion-icon>
             </span>
-            <input type="text" id="p" placeholder="Password" required>
+        <input type="password" id="p" placeholder="Password" required>
         </div>
-        <button class="btn" onclick="
-        sessionStorage.setItem('u', document.getElementById('u').value);
-        sessionStorage.setItem('p', document.getElementById('p').value);
-        location='index.html';
-        ">Enter</button>
+        <button type="button" class="btn" onclick="
+    sessionStorage.setItem('u', document.getElementById('u').value);
+    sessionStorage.setItem('p', document.getElementById('p').value);
+    location='index.html';
+">Enter</button>
          <img src="https://logod.edgeone.app/logod.png" alt="Your Logo" class="logo" />
 
     </form>
